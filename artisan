@@ -1,0 +1,19 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+// Tandai waktu mulai aplikasi (dipakai untuk mengukur lama proses berjalan).
+define('LARAVEL_START', microtime(true));
+
+// Daftarkan autoloader Composer agar semua kelas dimuat otomatis.
+require __DIR__.'/vendor/autoload.php';
+
+// Nyalakan Laravel lalu jalankan perintah artisan yang diminta.
+/** @var Application $app */
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+$status = $app->handleCommand(new ArgvInput);
+
+exit($status);
